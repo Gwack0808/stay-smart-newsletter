@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stay Smart Newsletter #72 — Viciniti Corporate Housing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&family=Raleway:ital,wght@0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
+<style>
+
+  /* ── Brand tokens from myviciniti.com + logo ── */
+  :root {
+    --navy:        #0d1150;
+    --purple:      #7b3fe4;
+    --purple-mid:  #5a2db0;
+    --purple-soft: #ede9fb;
+    --white:       #ffffff;
+    --off-white:   #f8f7fc;
+    --ink:         #1a1637;
+    --muted:       #6b6891;
+    --divider:     #e2dff5;
+    --card:        #ffffff;
+    --tag-ext:     #0d1150;
+    --tag-health:  #1a5c3a;
+    --tag-market:  #5a2db0;
+    --tag-chpa:    #7b3fe4;
+    --tag-dev:     #8a3a00;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--off-white);
+    color: var(--ink);
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ══ MASTHEAD ══════════════════════════════════════════ */
+  .masthead {
+    background: var(--navy);
+    background-image:
+      radial-gradient(ellipse 60% 80% at 90% 50%, rgba(123,63,228,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(90,45,176,0.2) 0%, transparent 60%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .masthead::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .masthead-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 44px 36px 40px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .masthead-logo {
+    flex-shrink: 0;
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+    mix-blend-mode: screen;
+    filter: brightness(1.15);
+  }
+
+  .masthead-text { flex: 1; }
+
+  .masthead-eyebrow {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 6px;
+  }
+
+  .masthead-title {
+    font-family: 'Raleway', sans-serif;
+    font-size: clamp(34px, 6vw, 56px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+  }
+
+  .masthead-title span { color: var(--purple); font-style: normal; }
+
+  .masthead-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .masthead-pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .masthead-pill.accent {
+    background: rgba(123,63,228,0.28);
+    border-color: rgba(123,63,228,0.5);
+    color: #c9a8ff;
+  }
+
+  /* ══ WRAPPER ═══════════════════════════════════════════ */
+  .wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 36px 64px;
+  }
+
+  /* ══ SECTION LABEL ═════════════════════════════════════ */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 32px 0 20px;
+  }
+
+  .section-label-text {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .section-label-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--divider);
+  }
+
+  /* ══ TAG ═══════════════════════════════════════════════ */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 11px;
+  }
+
+  .tag-ext    { background: var(--tag-ext); }
+  .tag-health { background: var(--tag-health); }
+  .tag-market { background: var(--tag-market); }
+  .tag-chpa   { background: var(--tag-chpa); }
+  .tag-dev    { background: var(--tag-dev); }
+
+  /* ══ ARTICLE SHARED ════════════════════════════════════ */
+  .article-divider {
+    width: 36px;
+    height: 3px;
+    background: var(--purple);
+    border-radius: 2px;
+    margin: 14px 0 16px;
+  }
+
+  .article-headline {
+    font-family: 'Raleway', sans-serif;
+    font-size: clamp(17px, 2.5vw, 21px);
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+
+  .article-source {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .article-source em { color: var(--purple); font-style: normal; }
+
+  .article-body {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.78;
+    color: #3a3760;
+  }
+
+  .article-body p + p { margin-top: 12px; }
+
+  /* ══ FEATURED ARTICLE ══════════════════════════════════ */
+  .article-featured {
+    background: var(--navy);
+    background-image: radial-gradient(ellipse 70% 100% at 100% 50%, rgba(123,63,228,0.28) 0%, transparent 65%);
+    border-radius: 12px;
+    padding: 36px;
+    margin-bottom: 16px;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 0.5s ease 0.05s forwards;
+  }
+
+  .article-featured .article-headline { color: var(--white); }
+  .article-featured .article-source { color: rgba(255,255,255,0.38); }
+  .article-featured .article-source em { color: #c9a8ff; }
+  .article-featured .article-body { color: rgba(255,255,255,0.74); }
+  .article-featured .article-divider { background: var(--purple); }
+
+  /* ══ STANDARD ARTICLES ═════════════════════════════════ */
+  .article {
+    background: var(--card);
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 16px;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .article:nth-child(2) { animation-delay: 0.12s; }
+  .article:nth-child(3) { animation-delay: 0.22s; }
+  .article:nth-child(4) { animation-delay: 0.32s; }
+  .article:nth-child(5) { animation-delay: 0.42s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ══ PULL STAT ═════════════════════════════════════════ */
+  .pull-stat {
+    display: inline-flex;
+    flex-direction: column;
+    background: var(--purple-soft);
+    border-left: 4px solid var(--purple);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+  }
+
+  .pull-stat-number {
+    font-family: 'Raleway', sans-serif;
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--purple);
+    line-height: 1;
+  }
+
+  .pull-stat-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ══ FOOTER ═════════════════════════════════════════════ */
+  .footer {
+    background: var(--navy);
+    background-image: radial-gradient(ellipse 60% 100% at 0% 100%, rgba(123,63,228,0.2) 0%, transparent 60%);
+  }
+
+  .footer-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 36px 32px;
+  }
+
+  .footer-top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    flex-wrap: wrap;
+  }
+
+  .footer-logo {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    mix-blend-mode: screen;
+    filter: brightness(1.2);
+    flex-shrink: 0;
+  }
+
+  .footer-brand-text { flex: 1; min-width: 160px; }
+
+  .footer-brand-name {
+    font-family: 'Raleway', sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.01em;
+  }
+
+  .footer-brand-sub {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-top: 3px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .footer-link {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.42);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-link:hover { color: #c9a8ff; }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .footer-contact {
+    font-size: 11px;
+    color: rgba(255,255,255,0.28);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-contact a {
+    color: rgba(255,255,255,0.42);
+    text-decoration: none;
+  }
+
+  .footer-contact a:hover { color: #c9a8ff; }
+
+  .footer-copy {
+    font-size: 10px;
+    color: rgba(255,255,255,0.18);
+    letter-spacing: 0.08em;
+  }
+
+  /* ══ RESPONSIVE ═════════════════════════════════════════ */
+  @media (max-width: 600px) {
+    .masthead-inner { flex-direction: column; gap: 18px; padding: 30px 20px 26px; }
+    .masthead-logo { width: 72px; height: 72px; }
+    .wrapper { padding: 0 16px 48px; }
+    .article { padding: 22px 18px; }
+    .article-featured { padding: 24px 18px; }
+    .footer-inner { padding: 30px 20px 22px; }
+    .footer-top { flex-direction: column; align-items: flex-start; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ══ MASTHEAD ══════════════════════════════════════════ -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <img src="Viciniti_Vertical.png" alt="Viciniti" class="masthead-logo">
+    <div class="masthead-text">
+      <div class="masthead-eyebrow">Viciniti Corporate Housing</div>
+      <h1 class="masthead-title">Stay <span>Smart</span></h1>
+      <div class="masthead-pills">
+        <div class="masthead-pill accent">Issue #72</div>
+        <div class="masthead-pill">March 2026</div>
+        <div class="masthead-pill">5 Stories</div>
+        <div class="masthead-pill">Corporate Housing &amp; Extended Stay</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══ ARTICLES ══════════════════════════════════════════ -->
+<div class="wrapper">
+
+  <div class="section-label">
+    <span class="section-label-text">This Issue</span>
+    <div class="section-label-rule"></div>
+  </div>
+
+  <!-- Article 1 — Featured -->
+  <article class="article-featured">
+    <div class="tag tag-ext">Extended Stay</div>
+    <h2 class="article-headline">Extended-Stay Segment Continues to Outperform the Broader Hotel Industry</h2>
+    <div class="article-source"><em>Hotel News Resource</em> &nbsp;·&nbsp; The Highland Group &nbsp;·&nbsp; March 11, 2026</div>
+    <div class="article-divider"></div>
+    <div class="article-body">
+      <p>The extended-stay hotel segment is again demonstrating its resilience relative to traditional lodging categories, according to newly published research from The Highland Group and STR. Extended-stay demand has now risen in 34 of the past 35 months, a streak analysts attribute to consistent need from corporate relocations, project-based workers, healthcare professionals, and infrastructure crews.</p>
+      <p>While national RevPAR declined 2.2% in 2025 due to elevated new supply — roughly 23,000 rooms added across the 100 largest U.S. markets — the segment still outperformed comparable classes of all hotels on a relative basis and continued to grow its share of total hotel industry room revenues for the fourteenth consecutive year. STR president Amanda Hite noted the model's "diverse customer base" as a key factor in its durability. Analysts expect monthly RevPAR losses to reverse no earlier than Q2 2026 as the construction pipeline — down 21% year over year — begins to moderate.</p>
+    </div>
+  </article>
+
+  <!-- Article 2 -->
+  <article class="article">
+    <div class="tag tag-health">Healthcare Housing</div>
+    <h2 class="article-headline">Vidle Housing Partners with June Homes / Outpost Group to Expand Furnished Rentals for Healthcare Travelers</h2>
+    <div class="article-source"><em>PR Newswire</em> &nbsp;·&nbsp; March 11, 2026</div>
+    <div class="article-divider"></div>
+    <div class="article-body">
+      <p>Vidle Housing, a mid-term furnished rental platform built exclusively for healthcare travelers, announced a new strategic partnership with June Homes, now part of Outpost Group following a merger that created the largest co-living and flexible living operator in the United States. The collaboration gives travel nurses and allied health professionals streamlined access to fully furnished, professionally managed apartments across high-demand metro areas, with stays designed to align with standard 13- to 26-week clinical assignments.</p>
+      <p>The announcement follows Vidle Housing's January partnership with Blueground, which leveraged Blueground's nationwide network of over 40,000 apartments in 50-plus cities to expand on-demand housing options for clinicians facing tight relocation timelines. Together, these partnerships reflect a broader trend of specialized housing platforms building layered supply networks to serve the healthcare travel market, which has grown substantially as hospitals continue to rely on traveling staff to fill critical staffing gaps nationwide.</p>
+    </div>
+  </article>
+
+  <!-- Article 3 -->
+  <article class="article">
+    <div class="tag tag-market">Multifamily Market</div>
+    <h2 class="article-headline">Apartment Occupancy and Rents Post Back-to-Back Monthly Gains for First Time in Two Years</h2>
+    <div class="article-source"><em>RealPage</em> &nbsp;·&nbsp; Apartments.com / CoStar &nbsp;·&nbsp; February–March 2026</div>
+    <div class="article-divider"></div>
+    <div class="pull-stat">
+      <div class="pull-stat-number">94.8%</div>
+      <div class="pull-stat-label">National apartment occupancy — Feb 2026, RealPage</div>
+    </div>
+    <div class="article-body">
+      <p>U.S. apartment fundamentals showed their most encouraging signs in nearly two years, with both occupancy and effective asking rents posting consecutive monthly increases. National occupancy reached 94.8% in February, rising 10 basis points in each of the past two months per RealPage Market Analytics. Asking rents climbed to a national average of $1,716 per month, a 0.1% gain from the prior month and 0.4% higher year over year, per Apartments.com and CoStar Group.</p>
+      <p>Performance remains sharply bifurcated by region: Sun Belt markets including Austin, Phoenix, Denver, Charlotte, Nashville, and Tampa continue to face rent pressure from elevated new supply, while Midwest and supply-constrained coastal markets are outperforming. Chicago, Kansas City, Cleveland, Cincinnati, and St. Louis all posted above-average annual rent growth — welcome news for operators in those markets. RealPage forecasts a broader shift toward balance in the second half of 2026 as the construction pipeline falls below long-run demand requirements.</p>
+    </div>
+  </article>
+
+  <!-- Article 4 -->
+  <article class="article">
+    <div class="tag tag-chpa">CHPA</div>
+    <h2 class="article-headline">CHPA Welcomes Seven New Member Companies in February 2026</h2>
+    <div class="article-source"><em>Corporate Housing Providers Association</em> &nbsp;·&nbsp; March 2026</div>
+    <div class="article-divider"></div>
+    <div class="article-body">
+      <p>The Corporate Housing Providers Association announced the addition of seven new member companies in February 2026, continuing a period of membership growth under newly appointed Board Chair Mitch Smith and CEO Nick Estrada. The new members span corporate housing providers, agencies, and industry vendor partners, expanding the professional network available to CHPA's global membership.</p>
+      <p>Estrada noted that the new members' decision to join reflects a shared investment in promoting best practices and fostering continued progress across the industry. The additions come just weeks after the organization's Connect26 conference in Austin, Texas, where the 2026 Tower of Excellence Awards were presented and the 2026–2027 Board of Directors — which includes representation from Viciniti — was formally introduced.</p>
+    </div>
+  </article>
+
+  <!-- Article 5 -->
+  <article class="article">
+    <div class="tag tag-dev">Development</div>
+    <h2 class="article-headline">Hotel Brands Lean Into Extended Stay and Conversions as Top Development Priorities for 2026</h2>
+    <div class="article-source"><em>Hotel Dive</em> &nbsp;·&nbsp; January 2026</div>
+    <div class="article-divider"></div>
+    <div class="article-body">
+      <p>Development leaders from six major hotel companies — Marriott, Hilton, Wyndham, IHG, Choice Hotels, and Hyatt — told Hotel Dive that extended-stay and conversion-friendly brands represent their clearest growth opportunities in 2026, as elevated construction costs and tighter lending conditions push developers toward lower-risk, operationally efficient formats. Wyndham's development chief highlighted the segment's appeal: extended stay and essential-tier hotels offer resilient demand and predictable operating models regardless of macroeconomic volatility.</p>
+      <p>Hilton cited the AI and data center construction boom as a meaningful demand driver for extended-stay, alongside continuing bleisure travel trends. Marriott is expanding its Series by Marriott and Outdoor Collection conversion brands, while Hilton continues to grow its apartment-style inventory through the Placemakr partnership. Lodging Econometrics projects roughly 928 new hotel projects totaling approximately 101,800 rooms will open across the U.S. in 2026, with the bulk concentrated in upper midscale, upscale, and extended-stay segments.</p>
+    </div>
+  </article>
+
+</div>
+
+<!-- ══ FOOTER ════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <img src="Viciniti_Vertical.png" alt="Viciniti" class="footer-logo">
+      <div class="footer-brand-text">
+        <div class="footer-brand-name">Viciniti Corporate Housing</div>
+        <div class="footer-brand-sub">Employee-Owned &nbsp;·&nbsp; CHPA 2024 Company of the Year</div>
+      </div>
+      <nav class="footer-links">
+        <a href="https://myviciniti.com" class="footer-link">myviciniti.com</a>
+        <a href="https://myviciniti.com/book" class="footer-link">Book Now</a>
+        <a href="https://myviciniti.com/company" class="footer-link">About Us</a>
+        <a href="#" class="footer-link">Unsubscribe</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-contact">
+        Sales: <a href="tel:800-308-7848">800-308-7848</a> &nbsp;·&nbsp; 116 N Cleveland, Wichita, KS 67214
+      </div>
+      <div class="footer-copy">© 2026 Viciniti. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
